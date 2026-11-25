@@ -67,41 +67,68 @@ public class MainApp {
     private void encryptFile() throws CipherException, IOException {
 
         String sourceFile = ask("Введите адрес исходного файла: ");
+        int key;
 
-        String keyInput = ask("Введите ключ: ");
-        int key = Integer.parseInt(keyInput);
+        while (true) {
+            String keyInput = ask("Введите ключ: ");
+
+            try {
+                key = Integer.parseInt(keyInput);
+
+                if (validator.isValidKey(key, ALPHABET)) {
+                    break;
+                }
+
+                System.out.println("Ключ должен быть от 0 до " + (ALPHABET.length - 1));
+
+            } catch (NumberFormatException e) {
+                System.out.println("Ключ должен быть целым числом от 0 до " + (ALPHABET.length - 1));
+            }
+        }
 
         String destinationFile = ask("Введите адрес файла для записи: ");
 
         fileManager.checkIfPathIsDifferent(sourceFile, destinationFile);
 
-        if (validator.isValidKey(key, ALPHABET) && validator.isFileExists(sourceFile)) {
-
-            fileManager.writeFile(cipher.encrypt(fileManager.readFile(sourceFile), key), destinationFile);
-
-        } else {
-            throw new CipherException("Ключ должен быть от нуля и до " + ALPHABET.length);
+        if (validator.isFileExists(sourceFile)) {
+            fileManager.writeFile(
+                    cipher.encrypt(fileManager.readFile(sourceFile), key),
+                    destinationFile
+            );
         }
     }
 
     private void decryptFile() throws CipherException {
 
         String sourceFile = ask("Введите адрес файла с текстом: ");
+        int key;
 
-        String keyInput = ask("Введите ключ: ");
-        int key = Integer.parseInt(keyInput);
+        while (true) {
+            String keyInput = ask("Введите ключ: ");
+
+            try {
+                key = Integer.parseInt(keyInput);
+
+                if (validator.isValidKey(key, ALPHABET)) {
+                    break;
+                }
+
+                System.out.println("Ключ должен быть от 0 до " + (ALPHABET.length - 1));
+
+            } catch (NumberFormatException e) {
+                System.out.println("Ключ должен быть целым числом от 0 до " + (ALPHABET.length - 1));
+            }
+        }
 
         String destinationFile = ask("Введите адрес файла для записи: ");
 
-
         fileManager.checkIfPathIsDifferent(sourceFile, destinationFile);
 
-        if (validator.isValidKey(key, ALPHABET) && validator.isFileExists(sourceFile)) {
-
-            fileManager.writeFile(cipher.decrypt(fileManager.readFile(sourceFile), key), destinationFile);
-
-        } else {
-            throw new CipherException("Ключ должен быть от нуля и до " + ALPHABET.length);
+        if (validator.isFileExists(sourceFile)) {
+            fileManager.writeFile(
+                    cipher.decrypt(fileManager.readFile(sourceFile), key),
+                    destinationFile
+            );
         }
 
     }
