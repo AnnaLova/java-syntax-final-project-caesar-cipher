@@ -4,6 +4,7 @@ import com.javarush.caesar.exception.CipherException;
 
 import java.util.Arrays;
 
+
 /**
  *
  * Класс расшифровывает файл методом brute force: перебирает все возможные ключи
@@ -36,15 +37,16 @@ public class BruteForce {
         String bestText = null;
         int bestScore = -1;
 
-        for (int i = 1; i < alphabet.length; i++) {
+        for (int i = 0; i < alphabet.length; i++) {
 
-                String decodedText = cipher.decrypt(encryptedText, i);
-                int score = calculateScore(decodedText);
+            String decodedText = cipher.decrypt(encryptedText, i);
+            int score = calculateScore(decodedText);
 
-                if (score > bestScore) {
-                    bestScore = score;
-                    bestText = decodedText;
-                }
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestText = decodedText;
+            }
         }
 
         if (bestText == null) {
@@ -82,7 +84,7 @@ public class BruteForce {
             }
 
             if (Arrays.asList(shortRussianWordsDict).contains(words[i])) {
-                sum = sum + 2;
+                sum = sum + 5;
             }
         }
 

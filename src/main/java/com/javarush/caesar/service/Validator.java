@@ -14,7 +14,7 @@ public class Validator {
     }
 
     public boolean isFileExists(String filePath) throws CipherException {
-        // TODO проверить, что путь существует и ведет к файлу (папка не подходит)
+
         Path path;
         try {
             path = Path.of(filePath);

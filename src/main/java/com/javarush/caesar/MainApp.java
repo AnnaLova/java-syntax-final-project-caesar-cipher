@@ -95,6 +95,8 @@ public class MainApp {
                     cipher.encrypt(fileManager.readFile(sourceFile), key),
                     destinationFile
             );
+        } else {
+            System.out.println("Исходный файл не найден или путь не указывает на файл: " + sourceFile);
         }
     }
 
@@ -129,6 +131,8 @@ public class MainApp {
                     cipher.decrypt(fileManager.readFile(sourceFile), key),
                     destinationFile
             );
+        } else {
+            System.out.println("Исходный файл не найден или путь не указывает на файл: " + sourceFile);
         }
 
     }
